@@ -1,0 +1,576 @@
+\documentclass[12pt,a4paper]{article}
+
+% ------------------------------------------------
+%                  Packages
+% ------------------------------------------------
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[english]{babel}
+
+\usepackage[tt=false, type1=true]{libertine}
+\let\Bbbk\relax
+\usepackage[libertine]{newtxmath}
+\usepackage{microtype}
+
+\usepackage{mathtools, amssymb}
+\usepackage{siunitx}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{float}
+\usepackage{multirow}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{geometry}
+\usepackage{caption}
+\usepackage{subcaption}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage{listings}
+
+\graphicspath{{figures/}}
+\geometry{margin=1in}
+\setlength{\parskip}{0.65em}
+\parindent=0pt
+
+% ------------------------------------------------
+%               Customization
+% ------------------------------------------------
+\definecolor{accent}{HTML}{29506D}
+\definecolor{deepgray}{HTML}{262626}
+\definecolor{codebg}{HTML}{F5F7FA}
+\definecolor{coderule}{HTML}{CAD4E0}
+\definecolor{keyword}{HTML}{1F6FEB}
+\definecolor{comment}{HTML}{4D7C0F}
+\definecolor{string}{HTML}{B91C1C}
+
+\hypersetup{
+  colorlinks = true,
+  linkcolor = accent,
+  citecolor = accent,
+  urlcolor  = accent,
+  pdfauthor = {Mohammad Ghorbanpour, Sadra Adib, Alireza Khalili},
+  pdftitle  = {Inverse Heat Transfer Problem: Estimation of Surface Heat Fluxes Using Conjugate Gradient Method}
+}
+
+\captionsetup{
+  labelfont=bf,
+  textfont=it,
+  font=small,
+  margin=10pt
+}
+
+\titlespacing*{\section}{0pt}{2.2ex plus 1ex minus 0.2ex}{1.2ex}
+\titlespacing*{\subsection}{0pt}{1.7ex plus 0.7ex minus 0.2ex}{0.9ex}
+\titleformat{\section}{\Large\bfseries\color{accent}}{\thesection}{1em}{}
+\titleformat{\subsection}{\large\bfseries\color{accent}}{\thesubsection}{1em}{}
+
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{\small Inverse Heat Transfer Problem}
+\rhead{\small \leftmark}
+\cfoot{\thepage}
+\fancyfoot[RO,LE]{\thepage}
+\fancyfoot[LO,RE]{}
+\fancyfoot[C]{}
+\fancyfoot[CO,CE]{}
+\fancyfoot[RO,RE]{}
+\fancyfoot[LE,LO]{}
+\fancyfoot[OR,OL]{}
+\fancyfoot[ER,EL]{}
+\fancyfoot[OR,OL]{}
+\fancyfoot[C]{}
+\fancyfoot[CE]{}
+\fancyfoot[CO]{}
+\fancyfoot[RE,RO]{}
+\fancyfoot[LO,LE]{}
+\fancyfoot[O]{}
+\fancyfoot[E]{}
+\fancyfoot[C]{}
+\fancyfoot[OR,OL]{}
+\fancyfoot[ER,EL]{}
+\fancyfoot[RO,LE]{}
+\fancyfoot[LO,RE]{}
+\makeatletter
+\let\oldfootrulewidth\footrulewidth
+\let\oldheadrulewidth\headrulewidth
+\makeatother
+\fancyhf{}
+\fancyhf[F,F]{}
+\fancyhf[HF,OF]{}
+\fancyhf[EF]{}
+\fancyhf[OF]{}
+\fancyhf[LE,RO]{}
+\fancyhf[RE,LO]{}
+\fancyhf[C]{}
+\fancyhf[L]{}
+\fancyhf[R]{}
+\fancyhf[H]{}
+\fancyhf[F]{}
+\lhead{\small Inverse Heat Transfer Problem}
+\rhead{\small \leftmark}
+\cfoot{\thepage}
+\fancyfoot[LE,RO]{\thepage}
+\fancyfoot[LO,RE]{}
+\AtBeginDocument{
+  \ifdefined\headrulewidth\else\let\headrulewidth\betweentextgridfi xaCtrue\fi
+}
+\makeatletter
+\let\oldheadrulewidth\headrulewidth
+\makeatother
+\AtBeginDocument{%
+  \def\headrulewidth{0.4pt}%
+}
+
+\lstdefinestyle{elegant}{
+  language     = Matlab,
+  backgroundcolor = \color{codebg},
+  frame        = single,
+  rulecolor    = \color{coderule},
+  framerule    = 0.6pt,
+  basicstyle   = \ttfamily\small,
+  keywordstyle = \color{keyword}\bfseries,
+  commentstyle = \color{comment}\itshape,
+  stringstyle  = \color{string},
+  numbers      = left,
+  numberstyle  = \sffamily\tiny\color{gray},
+  stepnumber   = 1,
+  numbersep    = 6pt,
+  breaklines   = true,
+  breakatwhitespace = false,
+  showstringspaces  = false,
+  captionpos   = b,
+  tabsize      = 4,
+  columns      = flexible
+}
+\lstset{style=elegant}
+
+\sisetup{
+  detect-all,
+  per-mode = symbol,
+  group-digits = integer,
+  round-mode = places,
+  round-precision = 2,
+  table-format = 1.3
+}
+
+% ------------------------------------------------
+%                   Title
+% ------------------------------------------------
+\title{\vspace{-1.0cm}\Huge\bfseries Inverse Heat Transfer Problem\\[0.35em]
+\Large Estimation of Surface Heat Fluxes Using the Conjugate Gradient Method}
+\author{
+  \textbf{Mohammad Ghorbanpour} ()\\
+  \textbf{Sadra Adib}\\
+  \textbf{Alireza Khalili}\\[1em]
+  \textit{Course: Optimization of Thermal Systems}\\
+  \textit{Instructor: Dr. Kowsari}
+}
+\date{\today}
+
+% ------------------------------------------------
+%                Document Body
+% ------------------------------------------------
+\begin{document}
+\maketitle
+\thispagestyle{empty}
+\begin{center}
+  \rule{0.6\textwidth}{0.4pt}
+\end{center}
+
+\begin{abstract}
+\noindent
+This report presents the solution of an inverse heat transfer problem (IHTP) for estimating unknown surface heat fluxes on a square steel rod. The rod contains an internal channel with condensing steam at \(\SI{250}{\celsius}\) and is exposed to external cross-flow air at \(\SI{15}{\celsius}\). Using temperature measurements at 15 discrete points, the Conjugate Gradient Method (CGM) was employed to minimize the sum of squared errors between measured and computed temperatures. The algorithm converged in only four iterations, yielding optimal heat fluxes of \(q''_{\text{Left}} = \SI{-6857.86}{\watt\per\square\meter}\), \(q''_{\text{Top}} = \SI{-6131.00}{\watt\per\square\meter}\), and \(q''_{\text{Right}} = \SI{-3444.71}{\watt\per\square\meter}\). The average temperature prediction error was \(1.31\%\), demonstrating excellent agreement with experimental data. Physical validation through a Nusselt number comparison with the Hilpert correlation showed reasonable agreement, with the estimated value approximately \(14\%\) lower than the correlation prediction.
+\end{abstract}
+
+\tableofcontents
+\newpage
+
+\section{Introduction}
+
+In numerous thermal engineering applications, direct measurement of boundary conditions such as wall heat flux is impractical or impossible, while temperature measurements at discrete locations within the domain remain feasible. Problems where boundary conditions must be inferred from internal or surface temperature measurements are classified as inverse heat transfer problems (IHTP). These problems are inherently ill-posed in the sense of Hadamard, meaning that small errors in measurements can lead to large errors in the estimated parameters.
+
+This project addresses the estimation of unknown average heat fluxes on three external surfaces of a steel rod with a square cross-section. The rod contains an internal channel carrying condensing steam at \(T_s = \SI{250}{\celsius}\), resulting in a constant inner wall temperature. The external surfaces are exposed to cross-flow air at ambient conditions. The inverse problem is formulated as an optimization problem where the objective function---the sum of squared differences between measured and computed temperatures at 15 sensor locations---is minimized using the Conjugate Gradient Method (CGM).
+
+The CGM is particularly well-suited for this application because it provides rapid convergence for linear least-squares problems and requires only gradient information rather than second-order derivatives. The sensitivity of computed temperatures to changes in heat flux boundary conditions is captured through a sensitivity matrix, which forms the foundation of the gradient computation.
+
+\section{Methodology}
+
+\subsection{Physical Problem and Geometry}
+The geometry under consideration is a solid steel rod with a square cross-section having a side length of \(L = \SI{0.2}{\meter}\). Due to geometric symmetry about the horizontal centerline, only the upper half of the domain is modeled, which reduces computational effort while maintaining solution accuracy. The relevant material property is the thermal conductivity of steel, \(k = \SI{10}{\watt\per\meter\per\kelvin}\).
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.7\textwidth]{Geometry.PNG}
+  \caption{Computational domain geometry showing the square rod cross-section with internal channel and sensor locations on the outer surface.}
+  \label{fig:geometry}
+\end{figure}
+
+\subsection{Boundary Conditions}
+The inner surface that interfaces with the condensing steam channel maintains a constant temperature of \(T_{\text{inner}} = \SI{250}{\celsius}\) due to the high heat transfer coefficient associated with condensation. The three outer surfaces (left, top, and right) are subject to unknown heat fluxes \(q''_{\text{Left}}\), \(q''_{\text{Top}}\), and \(q''_{\text{Right}}\), which constitute the optimization variables. The symmetry plane is treated as an adiabatic boundary with zero heat flux normal to the surface.
+
+\subsection{Computational Mesh}
+The computational domain was discretized using ANSYS Fluent. A structured mesh with refinement near the boundaries was employed to ensure accurate resolution of temperature gradients, as depicted in Figure~\ref{fig:mesh}.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.7\textwidth]{Mesh.PNG}
+  \caption{Computational mesh used in ANSYS Fluent for the heat conduction simulations.}
+  \label{fig:mesh}
+\end{figure}
+
+\subsection{External Flow Conditions}
+The rod is exposed to cross-flow air with the following properties:
+\begin{itemize}[leftmargin=1.5em]
+  \item Free-stream velocity: \(U_\infty = \SI{7}{\meter\per\second}\)
+  \item Free-stream temperature: \(T_\infty = \SI{15}{\celsius}\)
+  \item Air density: \(\rho = \SI{1.225}{\kilogram\per\meter\cubed}\)
+  \item Dynamic viscosity: \(\mu = \SI{1.7894e-5}{\pascal\second}\)
+  \item Thermal conductivity: \(k_{\text{air}} = \SI{0.025}{\watt\per\meter\per\kelvin}\)
+  \item Prandtl number: \(Pr = 0.71\)
+\end{itemize}
+
+\subsection{Mathematical Formulation}
+Under steady-state conditions with no internal heat generation, the temperature distribution within the rod is governed by Laplace's equation:
+\begin{equation}
+  \nabla^2 T = \frac{\partial^2 T}{\partial x^2} + \frac{\partial^2 T}{\partial y^2} = 0.
+\end{equation}
+
+The temperature at any measurement point can be expressed as a linear superposition:
+\begin{equation}
+  T_j = T_{0,j} + X_{j,1} q''_{\text{Left}} + X_{j,2} q''_{\text{Top}} + X_{j,3} q''_{\text{Right}},
+\end{equation}
+where \(T_{0,j}\) is the temperature at point \(j\) when all outer surface heat fluxes are zero (with the inner wall at \(\SI{250}{\celsius}\)), and \(X_{j,i}\) represents the sensitivity coefficient relating temperature at point \(j\) to unit heat flux on surface \(i\).
+
+\subsection{Objective Function}
+The inverse problem is formulated as the minimization of the sum of squared errors (SSE):
+\begin{equation}
+  S\left(q''_{\text{Left}}, q''_{\text{Top}}, q''_{\text{Right}}\right) = \sum_{j=1}^{15} \bigl(Y_j - T_j\bigr)^2 = \lVert\mathbf{Y} - \mathbf{T}\rVert^2,
+\end{equation}
+where \(Y_j\) denotes the measured temperature at sensor \(j\) and \(T_j\) is the corresponding computed temperature.
+
+\subsection{Sensitivity Matrix}
+The sensitivity matrix \(\mathbf{X}\) contains the sensitivity coefficients relating temperature changes at each sensor location to changes in the unknown heat flux parameters. Each element \(X_{ij} = \partial T_i / \partial q_j\) represents the sensitivity of the \(i\)-th sensor temperature to the \(j\)-th heat flux component. The sensitivity matrix was computed using direct differentiation and is presented in Table~\ref{tab:sensitivity}.
+
+\begin{table}[H]
+  \centering
+  \caption{Sensitivity matrix \(\mathbf{X}\) for the 15 sensor locations with respect to the three heat flux parameters.}
+  \label{tab:sensitivity}
+  \begin{tabular}{cccc}
+    \toprule
+    \textbf{Sensor} & \(\partial T/\partial q_1\) & \(\partial T/\partial q_2\) & \(\partial T/\partial q_3\) \\
+    \midrule
+    1  & \(\num{5.4238e-3}\) & \(\num{1.1503e-3}\) & \(\num{2.2048e-5}\) \\
+    2  & \(\num{5.6529e-3}\) & \(\num{1.8163e-3}\) & \(\num{3.3856e-5}\) \\
+    3  & \(\num{6.0493e-3}\) & \(\num{3.2343e-3}\) & \(\num{5.5395e-5}\) \\
+    4  & \(\num{6.3624e-3}\) & \(\num{5.2926e-3}\) & \(\num{7.3739e-5}\) \\
+    5  & \(\num{4.1120e-3}\) & \(\num{6.2981e-3}\) & \(\num{8.8314e-5}\) \\
+    6  & \(\num{2.2979e-3}\) & \(\num{5.8820e-3}\) & \(\num{1.3490e-4}\) \\
+    7  & \(\num{1.1380e-3}\) & \(\num{5.5330e-3}\) & \(\num{2.5585e-4}\) \\
+    8  & \(\num{5.3553e-4}\) & \(\num{5.4128e-3}\) & \(\num{5.3624e-4}\) \\
+    9  & \(\num{2.5483e-4}\) & \(\num{5.5328e-3}\) & \(\num{1.1389e-3}\) \\
+    10 & \(\num{1.3334e-4}\) & \(\num{5.8811e-3}\) & \(\num{2.2996e-3}\) \\
+    11 & \(\num{8.6572e-5}\) & \(\num{6.2964e-3}\) & \(\num{4.1131e-3}\) \\
+    12 & \(\num{7.1981e-5}\) & \(\num{5.2910e-3}\) & \(\num{6.3622e-3}\) \\
+    13 & \(\num{5.4055e-5}\) & \(\num{3.2331e-3}\) & \(\num{6.0487e-3}\) \\
+    14 & \(\num{3.2971e-5}\) & \(\num{1.8156e-3}\) & \(\num{5.6523e-3}\) \\
+    15 & \(\num{2.1356e-5}\) & \(\num{1.1499e-3}\) & \(\num{5.4233e-3}\) \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+The sensitivity matrix reveals important characteristics of the inverse problem. Sensors 1--4, located near the first heat source, show high sensitivity to \(q_1\) and decreasing sensitivity to \(q_3\). Conversely, sensors 12--15 near the third heat source exhibit the opposite pattern. Sensor 8, positioned at the geometric center, shows nearly symmetric sensitivity to \(q_1\) and \(q_3\), with maximum sensitivity to \(q_2\). This symmetric distribution of sensitivities ensures that the inverse problem is well-conditioned, as evidenced by the condition number of \(\mathbf{X}^\mathsf{T}\mathbf{X}\).
+
+\subsection{Gradient Computation}
+The gradient of the objective function with respect to the heat flux vector is:
+\begin{equation}
+  \nabla S = \frac{\partial S}{\partial \mathbf{q}} = -2\mathbf{X}^\mathsf{T}(\mathbf{Y} - \mathbf{T}) = 2\mathbf{X}^\mathsf{T}(\mathbf{T} - \mathbf{Y}).
+\end{equation}
+
+\subsection{Conjugate Gradient Method}
+The Conjugate Gradient Method proceeds according to the following algorithm:
+
+\begin{enumerate}[label=\textbf{Step \arabic*:}, leftmargin=1.7em]
+  \item \textbf{Initialization:} Set iteration counter \(k = 1\) and initialize the heat flux vector \(\mathbf{q}^{(0)} = \mathbf{0}\).
+  \item \textbf{Direct Problem:} Compute temperatures using \(\mathbf{T}^{(k)} = \mathbf{T}_0 + \mathbf{X}\mathbf{q}^{(k-1)}\).
+  \item \textbf{Objective Function:} Calculate \(S^{(k)} = \lVert\mathbf{Y} - \mathbf{T}^{(k)}\rVert^2\).
+  \item \textbf{Gradient:} Compute \(\nabla S^{(k)} = 2\mathbf{X}^\mathsf{T}(\mathbf{T}^{(k)} - \mathbf{Y})\).
+  \item \textbf{Convergence Check:} If \(\lVert\nabla S^{(k)}\rVert < \epsilon\), stop; otherwise continue.
+  \item \textbf{Conjugate Direction:} Compute the search direction:
+  \[
+      \mathbf{d}^{(k)} = -\nabla S^{(k)} + \gamma^{(k-1)}\mathbf{d}^{(k-1)},
+  \]
+  where the conjugacy parameter (Fletcher--Reeves formula) is
+  \[
+      \gamma^{(k-1)} = \frac{\lVert\nabla S^{(k)}\rVert^2}{\lVert\nabla S^{(k-1)}\rVert^2}.
+  \]
+  For \(k = 1\), set \(\gamma^{(0)} = 0\), so \(\mathbf{d}^{(1)} = -\nabla S^{(1)}\).
+  \item \textbf{Line Search:} Compute the optimal step size:
+  \[
+      \lambda^{(k)} = \frac{(\mathbf{Y} - \mathbf{T}^{(k)})^\mathsf{T}(\mathbf{X}\mathbf{d}^{(k)})}{\lVert\mathbf{X}\mathbf{d}^{(k)}\rVert^2}.
+  \]
+  \item \textbf{Update:} Update the heat flux vector:
+  \[
+      \mathbf{q}^{(k)} = \mathbf{q}^{(k-1)} + \lambda^{(k)}\mathbf{d}^{(k)}.
+  \]
+  \item Set \(k = k + 1\) and return to Step 2.
+\end{enumerate}
+
+\section{Results}
+
+\subsection{Convergence Behavior}
+The CGM algorithm demonstrated rapid convergence, reaching the optimal solution in only four iterations. Table~\ref{tab:convergence} presents the convergence history, showing the objective function value and gradient norm at each iteration.
+
+\begin{table}[H]
+  \centering
+  \caption{Convergence history of the CGM optimization.}
+  \label{tab:convergence}
+  \begin{tabular}{ccc}
+    \toprule
+    \textbf{Iteration} & \textbf{Objective Function \(S\)} & \textbf{Gradient Norm \(\lVert\nabla S\rVert\)} \\
+    \midrule
+    1 & \(\num{3.7509e4}\) & \(\num{7.9620e0}\) \\
+    2 & \(\num{8.5150e2}\) & \(\num{5.6081e-1}\) \\
+    3 & \(\num{2.6426e2}\) & \(\num{1.8405e-1}\) \\
+    4 & \(\num{1.3791e2}\) & \(\num{1.7321e-15}\) \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+The objective function decreased by approximately three orders of magnitude from the first to the fourth iteration. Figure~\ref{fig:convergence} and Figure~\ref{fig:gradient_norm} illustrate the minimization of the objective function and the reduction of the gradient norm throughout the optimization process.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.75\textwidth]{Objectivefunctionminimizationandgradientnormreduction.png}
+  \caption{Objective function minimization showing rapid decrease in the sum of squared errors over four iterations.}
+  \label{fig:convergence}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.75\textwidth]{gradient norm.png}
+  \caption{Gradient norm reduction during CGM optimization. The logarithmic scale reveals the dramatic decrease from \(\mathcal{O}(10^1)\) to machine precision in four iterations.}
+  \label{fig:gradient_norm}
+\end{figure}
+
+\subsection{Optimal Heat Flux Values}
+The estimated optimal heat fluxes on the three outer surfaces are presented in Table~\ref{tab:optimal_flux}. All three fluxes are negative, indicating heat transfer from the rod surface to the surrounding air, which is physically consistent with the rod being hotter than the ambient air.
+
+\begin{table}[H]
+  \centering
+  \caption{Estimated optimal heat flux values.}
+  \label{tab:optimal_flux}
+  \begin{tabular}{lc}
+    \toprule
+    \textbf{Surface} & \textbf{Heat Flux} (\si{\watt\per\square\meter}) \\
+    \midrule
+    Left   & \num{-6857.86} \\
+    Top    & \num{-6131.00} \\
+    Right  & \num{-3444.71} \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+The left surface exhibits the highest heat loss, followed by the top surface, while the right surface shows the lowest heat flux magnitude. This asymmetry reflects the non-uniform external flow field around the square cross-section. The condition number of the sensitivity matrix was calculated to be 2.78, indicating a well-conditioned inverse problem. A low condition number implies that the solution is stable and not overly sensitive to measurement noise, which is favorable for accurate parameter estimation.
+
+\subsection{Temperature Distribution}
+Figure~\ref{fig:temp_contour} shows the temperature contour plot within the rod cross-section obtained from the CFD simulation with the optimal heat flux boundary conditions.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.75\textwidth]{Temp_contour.jpg}
+  \caption{Temperature contour plot showing the steady-state temperature distribution within the rod cross-section with optimal heat flux boundary conditions applied.}
+  \label{fig:temp_contour}
+\end{figure}
+
+The temperature distribution shows the expected behavior with the highest temperatures near the inner wall (steam side) and decreasing temperatures toward the outer surfaces where heat is lost to the ambient air. The asymmetry in the temperature field reflects the different heat flux magnitudes on the three outer surfaces.
+
+\subsection{Temperature Comparison}
+Table~\ref{tab:temp_comparison} presents a detailed comparison between the measured experimental temperatures and the temperatures computed using the optimal heat flux values. The average percentage error across all 15 measurement points is \(1.31\%\).
+
+\begin{table}[H]
+  \centering
+  \caption{Comparison of measured and predicted temperatures.}
+  \label{tab:temp_comparison}
+  \begin{tabular}{ccccc}
+    \toprule
+    \textbf{Sensor} & \textbf{Measured} (\si{\celsius}) & \textbf{Calculated} (\si{\celsius}) & \textbf{Abs. Error} (\si{\celsius}) & \textbf{Error} (\%) \\
+    \midrule
+    1  & 201.49 & 205.72 &  4.23 & 2.10 \\
+    2  & 197.09 & 200.03 &  2.94 & 1.49 \\
+    3  & 189.19 & 188.56 &  0.63 & 0.33 \\
+    4  & 179.04 & 173.75 &  5.29 & 2.95 \\
+    5  & 184.85 & 182.97 &  1.88 & 1.02 \\
+    6  & 197.65 & 197.79 &  0.14 & 0.07 \\
+    7  & 205.21 & 207.45 &  2.24 & 1.09 \\
+    8  & 207.72 & 211.34 &  3.62 & 1.74 \\
+    9  & 206.82 & 210.45 &  3.63 & 1.76 \\
+    10 & 203.47 & 205.15 &  1.68 & 0.83 \\
+    11 & 198.52 & 196.68 &  1.84 & 0.93 \\
+    12 & 200.10 & 195.19 &  4.91 & 2.45 \\
+    13 & 209.57 & 209.00 &  0.57 & 0.27 \\
+    14 & 216.82 & 219.19 &  2.37 & 1.09 \\
+    15 & 220.68 & 224.13 &  3.45 & 1.56 \\
+    \midrule
+    \multicolumn{4}{r}{\textbf{Average error:}} & \textbf{1.31} \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+Figure~\ref{fig:temp_comparison} provides a graphical summary. The maximum absolute error is \(\SI{5.29}{\celsius}\) at sensor 4, while the minimum error is \(\SI{0.14}{\celsius}\) at sensor 6. The residual errors span both positive and negative values, suggesting minimal systematic bias.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.85\textwidth]{Comparison of Experimental and calculated temperature.png}
+  \caption{Comparison of experimental and calculated temperatures at the 15 sensor locations.}
+  \label{fig:temp_comparison}
+\end{figure}
+
+\subsection{Energy Balance Validation}
+To verify the consistency of the numerical solution, an energy balance check was performed. The computational mesh employed a uniform element size of \(\SI{5}{\milli\meter}\). Figure~\ref{fig:energy_balance} shows the energy balance results from ANSYS Fluent.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.8\textwidth]{Energy_balance.PNG}
+  \caption{Energy balance verification from ANSYS Fluent showing the heat flow rates at different boundaries.}
+  \label{fig:energy_balance}
+\end{figure}
+
+The energy balance analysis reveals that the total input power from the inner wall (steam side) is \(\SI{2233.5}{\watt}\). The absolute energy imbalance between heat entering and leaving the computational domain is approximately \(\SI{4}{\watt}\), corresponding to a relative error of:
+\begin{equation}
+  \text{Relative error} = \frac{\SI{4}{\watt}}{\SI{2233.5}{\watt}} \times 100\% \approx 0.18\%.
+\end{equation}
+This negligible energy imbalance confirms the accuracy of the numerical solution and supports the reliability of the sensitivity coefficients used in the inverse formulation.
+
+\subsection{Physical Validation: Nusselt Number Comparison}
+To validate the physical reasonableness of the estimated heat fluxes, the average heat transfer coefficient and Nusselt number were computed and compared with the Hilpert correlation for cross-flow over a square cylinder.
+
+The Reynolds number based on the characteristic length \(D = \SI{0.2}{\meter}\) is:
+\begin{equation}
+  \operatorname{Re}_D = \frac{\rho U_\infty D}{\mu} = \frac{\SI{1.225}{\kilogram\per\meter\cubed} \times \SI{7}{\meter\per\second} \times \SI{0.2}{\meter}}{\SI{1.7894e-5}{\pascal\second}} = 95842.
+\end{equation}
+The Hilpert correlation for a square cross-section in cross-flow is:
+\begin{equation}
+  \overline{\operatorname{Nu}}_D = C \operatorname{Re}_D^m Pr^{1/3},
+\end{equation}
+where \(C = 0.158\) and \(m = 0.66\) for this geometry. Table~\ref{tab:nusselt} compares the Nusselt number from the Hilpert correlation with the value estimated from the CGM optimization results.
+
+\begin{table}[H]
+  \centering
+  \caption{Nusselt number and heat transfer coefficient comparison.}
+  \label{tab:nusselt}
+  \begin{tabular}{lcc}
+    \toprule
+    \textbf{Parameter} & \textbf{Hilpert correlation} & \textbf{CGM estimation} \\
+    \midrule
+    Reynolds number, \(\operatorname{Re}_D\) & \multicolumn{2}{c}{95842} \\
+    Prandtl number, \(Pr\) & \multicolumn{2}{c}{0.71} \\
+    Nusselt number, \(\overline{\operatorname{Nu}}_D\) & 273.47 & 234.56 \\
+    Heat transfer coefficient, \(\bar{h}\) (\si{\watt\per\square\meter\per\kelvin}) & 34.18 & 29.32 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+The estimated Nusselt number from the CGM results is approximately \(14.2\%\) lower than the Hilpert correlation prediction. This discrepancy is within acceptable bounds considering the typical uncertainties of empirical correlations and potential differences between idealized and actual flow conditions.
+
+\section{Discussion}
+The Conjugate Gradient Method proved to be highly effective for this inverse heat transfer problem. The algorithm achieved convergence to machine precision in only four iterations, aligning with theoretical expectations for a linear least-squares problem with three unknowns. The rapid convergence is attributed to the exact line search available for quadratic objectives and the conjugate direction property that prevents revisiting search directions.
+
+The estimated heat fluxes show physically meaningful variations around the rod perimeter. The left surface, which faces the oncoming flow, experiences the highest heat flux magnitude, consistent with the higher convective heat transfer at the stagnation region. The right surface, located in the wake region, shows the lowest flux, as expected due to flow separation and reduced convection. The top surface exhibits intermediate values.
+
+The well-conditioned nature of the sensitivity matrix indicates that the inverse problem is well-posed for this sensor configuration. The 15 measurement points provide sufficient information to uniquely determine the three unknown heat fluxes without excessive amplification of measurement errors.
+
+The \(1.31\%\) average temperature error suggests that the assumption of uniform heat flux on each surface is reasonable, though not perfect. Residual errors likely arise from spatial variations in the actual heat flux distribution that cannot be captured by the three-parameter model. Further refinement would require additional sensors or a more detailed parameterization.
+
+The comparison with the Hilpert correlation provides confidence in the physical validity of the results. While the estimated Nusselt number is somewhat lower than the correlation prediction, the discrepancy is consistent with empirical correlation uncertainties and differences between idealized and actual flow conditions.
+
+\section{Conclusion}
+This project successfully demonstrated the application of the Conjugate Gradient Method to an inverse heat transfer problem for estimating unknown surface heat fluxes on a square rod. Key findings include:
+
+\begin{itemize}[leftmargin=1.5em]
+  \item The CGM algorithm converged in four iterations to optimal heat flux values of \(\SI{-6857.86}{\watt\per\square\meter}\) (left), \(\SI{-6131.00}{\watt\per\square\meter}\) (top), and \(\SI{-3444.71}{\watt\per\square\meter}\) (right).
+  \item The computed temperatures matched the experimental data with an average error of \(1.31\%\).
+  \item The sensitivity matrix condition number of 2.78 confirms a well-conditioned inverse problem.
+  \item Physical validation via the Hilpert correlation showed a \(14.2\%\) difference, consistent with empirical uncertainties.
+\end{itemize}
+
+The methodology can be extended to more complex geometries, transient problems, or scenarios with additional unknown parameters, making it a valuable tool for thermal system optimization and design.
+
+\appendix
+\section{MATLAB Implementation}
+
+\begin{lstlisting}[caption={MATLAB code for CGM optimization}, label={lst:matlab}]
+clc; clear; close all;
+
+%% SECTION 1: INPUT DATA
+Y_meas = [201.49; 197.09; 189.19; 179.04; 184.85; ...
+          197.65; 205.21; 207.72; 206.82; 203.47; ...
+          198.52; 200.10; 209.57; 216.82; 220.68];
+
+T0 = [523.1962;523.2031;523.22;523.2386;523.2349;...
+      523.2256;523.2059;523.1939;523.192;523.1965;...
+      523.1956;523.1909;523.1776;523.1661;523.1598];
+
+X_L = [327.38806;329.6785;333.64291;336.77371;...
+       314.26993;296.12909;284.52951;278.50534;...
+       275.69833;274.48343;274.01572;273.86981;...
+       273.69055;273.47971;273.36356];
+X_T = [284.65344;291.31296;305.49286;326.07568;...
+       336.13141;331.96964;328.48022;327.27795;...
+       328.4776;331.9614;336.11365;326.06015;...
+       305.48074;291.30579;284.6488];
+X_R = [273.37048;273.48856;273.70395;273.88739;...
+       274.03314;274.49902;275.7085;278.51236;...
+       284.53931;296.14597;314.2807;336.77206;...
+       333.63681;329.67267;327.38269];
+
+T0 = T0 - 273.15;
+X_L = (X_L - 273.15) / 10000;
+X_T = (X_T - 273.15) / 10000;
+X_R = (X_R - 273.15) / 10000;
+X = [X_L, X_T, X_R];
+
+%% SECTION 2: CGM OPTIMIZATION
+q = [0; 0; 0];
+max_iter = 200;
+tol = 1e-9;
+
+for k = 1:max_iter
+    T_calc = T0 + X * q;
+    residual = T_calc - Y_meas;
+    S = sum(residual.^2);
+    grad = 2 * (X' * residual);
+    norm_g = norm(grad);
+    
+    if norm_g < tol, break; end
+    
+    if k == 1
+        d = -grad;
+    else
+        gamma = (grad' * grad) / (grad_old' * grad_old);
+        d = -grad + gamma * d_old;
+    end
+    
+    Xd = X * d;
+    lambda_star = -residual' * Xd / (Xd' * Xd);
+    q = q + lambda_star * d;
+    
+    grad_old = grad;
+    d_old = d;
+end
+
+%% SECTION 3: POST-PROCESSING
+fprintf('Optimized Heat Flux Left:  %.4f W/m^2\n', q(1));
+fprintf('Optimized Heat Flux Top:   %.4f W/m^2\n', q(2));
+fprintf('Optimized Heat Flux Right: %.4f W/m^2\n', q(3));
+\end{lstlisting}
+
+\section*{References}
+\begin{enumerate}[label={[\arabic*]}]
+  \item Ozisik, M. N. and Orlande, H. R. B. \emph{Inverse Heat Transfer: Fundamentals and Applications}. Taylor \& Francis, 2000.
+  \item Incropera, F. P. and DeWitt, D. P. \emph{Fundamentals of Heat and Mass Transfer}. 7th ed., John Wiley \& Sons, 2011.
+  \item Alifanov, O. M. \emph{Inverse Heat Transfer Problems}. Springer-Verlag, 1994.
+\end{enumerate}
+
+\end{document}
